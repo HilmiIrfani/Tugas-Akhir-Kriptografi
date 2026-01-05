@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Tokens (Light) ===== */
+:root{
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --text: #0f172a;        /* slate-900 */
+  --muted: #475569;       /* slate-600 */
+  --line: rgba(15,23,42,.08);
+  --accent: #2563eb;      /* blue-600 */
+  --accent-600: #1d4ed8;  /* blue-700 */
+  --accent-50: #eff6ff;   /* blue-50 */
+  --green: #16a34a; --green-50:#e8f9ee;
+  --red: #ef4444;   --red-50:#ffecec;
+}
+
+.app-bg{
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 0% -10%, var(--accent-50) 0%, #fff 40%, var(--bg) 100%);
+}
+
+/* Cards & Inputs & Buttons */
+.card{ @apply rounded-2xl shadow-soft p-6 border; background: var(--panel); border-color: var(--line); }
+.btn{ @apply inline-flex items-center justify-center px-4 py-2 rounded-xl font-medium transition; }
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background: var(--accent); color:#fff; }
+.btn-primary:hover{ background: var(--accent-600); }
+.btn-ghost{ @apply border; border-color: var(--line); background:#fff; }
+.btn-ghost:hover{ background:#f8fafc; }
+.input{ @apply w-full rounded-xl border px-4 py-2 outline-none; border-color: var(--line); background:#fff; color: var(--text); }
+.input:focus{ box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.label{ @apply block text-sm font-medium; color: var(--text); }
+.muted{ color: var(--muted); }
+.dropzone{ @apply rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition; border-color: rgba(15,23,42,.15); background: linear-gradient(180deg,#fff,#f9fbff); }
+.dropzone:hover{ background: linear-gradient(180deg,#fff,#f2f7ff); }
+.progress{ @apply w-full h-2 rounded-full overflow-hidden bg-slate-200; }
+.progress > div{ height:100%; background: linear-gradient(90deg,#3b82f6,#2563eb); transition: width .2s ease; }
+.badge{ @apply inline-flex items-center px-2 py-1 rounded-lg text-xs; background: #f1f5f9; color: var(--muted); }
+.hr{ height:1px; background: var(--line); }
+
+/* ===== Toasts (modern) ===== */
+.toasts{
+  position: fixed;
+  top: 18px; right: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 60; pointer-events: none;
+}
+.toast{
+  pointer-events: auto;
+  display: flex; align-items: center; justify-content: space-between;
+  min-width: 280px; max-width: 360px;
+  border: 1px solid; border-radius: 14px;
+  padding: 12px 12px 12px 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+.toast-left{ display:flex; gap:10px; align-items: center; }
+.toast-icon{
+  display:grid; place-items:center; width:28px; height:28px;
+  color:#fff; border-radius: 9px;
+}
+.toast-body{ display:flex; flex-direction: column; gap:2px; }
+.toast-title{ font-weight: 600; color: var(--text); }
+.toast-desc{ font-size: 12px; color: var(--muted); }
+.toast-close{
+  background: transparent; border: none; color: var(--muted);
+  font-size: 20px; line-height: 1; padding: 0 6px; border-radius: 8px;
+}
+.toast-close:hover{ background: rgba(0,0,0,.06); }
+
+/* Animations */
+@keyframes slideIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.animate-in{ animation: slideIn .18s ease-out; }
